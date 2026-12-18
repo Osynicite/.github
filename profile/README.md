@@ -1,22 +1,35 @@
 # Osynicite
 
-这是 Osynicite 在这里你可以：
+Osynicite 是一个以 Rust 为主的开源组织，维护一组围绕 osu! 的工具：读写本地谱面数据、访问 osu! API，以及把 MIDI 与游戏手柄输入映射为键盘操作。多数组件同时提供库与命令行程序，部分提供 WebAssembly 绑定。
 
-- 🔍 探索一些实用 osu! 小工具及其源代码
-- 🛠️ 玩的开心~
+## 项目
 
-## 🔗 相关链接
+### 谱面数据
 
-- [Discord](https://discord.gg/DRnZSES3BC)
+- [osynic_osudb](https://github.com/Osynicite/osynic_osudb) - 解析和写入 osu! 本地数据库与回放文件，提供只读 WebAssembly 绑定。
+- [osynic_serializer](https://github.com/Osynicite/osynic_serializer) - 将本地谱面数据导出为 songs 或 sets JSON，并可按已有列表计算差集。
+- [osynic_downloader](https://github.com/Osynicite/osynic_downloader) - 基于 [vielpork](https://github.com/islatri/vielpork) 的多源并发谱面下载库与 TUI，可读取 osynic_serializer 生成的 JSON。
 
-## 🌟 主要项目
+### osu! API
 
-- [osynic_downloader](https://github.com/osynicite/osynic_downloader) - 基于[vielpork](https://github.com/islatri/vielpork)的多下载源支持的多线程 osu! 谱面下载器
-- [osynic_serializer](https://github.com/osynicite/osynic_serializer) - 基于[osynic_osudb](https://github.com/osynicite/osynic_osudb)的 osu! 谱面序列化工具
-- [osynic_osudb](https://github.com/osynicite/osynic_osudb) - osu! 谱面数据库解析工具，基于[osu-db](https://github.com/kovaxis/osu-db)重构
-- [osynic_osuapi](https://github.com/osynicite/osynic_osuapi) - 高性能, 结构优良, 拓展性好的 Rust osu! API 客户端
-- 更多项目正在开发中...敬请期待
+- [osynic_osuapi](https://github.com/Osynicite/osynic_osuapi) - Rust 编写的 osu! API v1 / v2 客户端，覆盖 V1 与大部分 V2 接口，支持 native 和 WASM 环境。
+
+### 输入映射
+
+- [osynic_midi](https://github.com/Osynicite/osynic_midi) - 将 MIDI 设备输入映射为键盘按键，提供库与 CLI。
+- [osynic_pad](https://github.com/Osynicite/osynic_pad) - 将游戏手柄输入映射为键盘按键，支持可配置的多套映射。
+
+## 参与
+
+项目正在恢复维护。各仓库的完成度、兼容范围与发布状态，以其 README、CHANGELOG 和 Releases 为准。
+
+- 使用问题与想法：[GitHub Discussions](https://github.com/orgs/Osynicite/discussions)
+- 社区交流：[Discord](https://discord.gg/DRnZSES3BC)
+- 缺陷与功能请求：请到对应项目仓库的 Issues 提交。
+- 安全漏洞：请勿公开提交，按 [SECURITY.md](https://github.com/Osynicite/.github/blob/main/SECURITY.md) 私下报告。
+
+贡献前请阅读 [CONTRIBUTING.md](https://github.com/Osynicite/.github/blob/main/CONTRIBUTING.md)，参与社区时请遵守 [CODE_OF_CONDUCT.md](https://github.com/Osynicite/.github/blob/main/CODE_OF_CONDUCT.md)。
 
 ---
 
-©️ Osynicite Team | 摸鱼听歌打 osu! 的开源组织
+Osynicite Team

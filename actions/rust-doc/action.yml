@@ -1,13 +1,18 @@
-# .github/actions/rust-doc/action.yml
-name: 'Rust Documentation'
-description: 'Builds and validates Rust documentation'
+name: Rust Documentation
+description: Build Rust documentation and fail on rustdoc warnings.
+
+inputs:
+  working-directory:
+    description: Directory in which to run Cargo.
+    required: false
+    default: "."
+
 runs:
-  using: "composite"
+  using: composite
   steps:
     - name: Build documentation
       shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        RUSTDOCFLAGS: -D warnings
       run: cargo doc --no-deps --all-features
-
-    - name: Check for broken internal links
-      shell: bash
-      run: cargo doc --document-private-items --no-deps --all-features

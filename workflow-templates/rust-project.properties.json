@@ -1,11 +1,7 @@
 {
-    "name": "Rust Project Workflow",
-    "description": "Rust project workflow template with Cargo",
-    "iconName": "rust",
-    "categories": ["Rust", "Cargo", "Continuous Integration"],
-    "filePatterns": [
-        "^Cargo.toml$",
-        "^.*\\.rs$",
-        "^Cargo.lock$"
-    ]
+  "name": "Rust CI",
+  "description": "Run formatting, Clippy, tests on Linux and Windows, and rustdoc with Osynicite reusable actions.",
+  "iconName": "octicon workflow",
+  "categories": ["continuous-integration", "Rust"],
+  "filePatterns": ["^Cargo\\.toml$"]
 }

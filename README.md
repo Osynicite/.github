@@ -1,99 +1,63 @@
-# .github
+# Osynicite 组织配置
 
-[中文](./README_ZH.md) | [English](./README.md) | [Русский](./README_RU.md) | [日本語](./README_JP.md) 
+本仓库是 Osynicite 公开的 `.github` 仓库，集中维护 GitHub 会自动读取的默认社区健康文件、可复用 Actions，以及供 Rust 项目使用的 starter workflow。对外展示的组织主页位于 [`profile/README.md`](profile/README.md)。
 
-这个仓库包含了 Osynicite 组织范围的配置和模板。它提供了在组织的所有仓库中共享的默认社区健康文件、模板和工作流程。
+## 仓库布局
 
-## 📂 仓库结构
-```plaintext
-.github/
-├── actions/                # 自定义 Actions
-│   ├── rust-bench/        # Rust 基准测试
-│   ├── rust-doc/          # Rust 文档生成
-│   ├── rust-lint/         # Rust 代码检查
-│   ├── rust-setup/        # Rust 环境设置
-│   └── rust-test/         # Rust 测试运行
-├── ISSUE_TEMPLATE/        # Issue 模板
-│   ├── bug_report.md      # 缺陷报告模板
-│   ├── config.yml         # Issue 配置
-│   └── feature_request.md # 功能请求模板
-├── PULL_REQUEST_TEMPLATE/ # PR 模板
-│   └── pull_request.md    # PR 模板
-├── profile/              # 组织简介
-│   └── README.md         # 公开的组织简介
-├── SECURITY/             # 安全政策
-│   ├── policy.md         # 安全政策 (英文)
-│   ├── policy-cn.md      # 安全政策 (中文)
-│   └── policy-ru.md      # 安全政策 (俄文)
-├── workflow-templates/   # 工作流模板
-│   ├── rust-project.properties.json
-│   └── rust-project.yml
-├── workflows/           # 组织级工作流
-│   ├── benchmark.yml    # 基准测试
-│   ├── ci.yml          # 持续集成
-│   └── release.yml     # 发布流程
-├── CODE_OF_CONDUCT.md   # 行为准则 (英文)
-├── CODE_OF_CONDUCT_RU.md # 行为准则 (俄文)
-├── CODE_OF_CONDUCT_ZH.md # 行为准则 (中文)
-├── CODEOWNERS           # 代码所有者
-├── CONTRIBUTING.md      # 贡献指南 (英文)
-├── CONTRIBUTING_CN.md   # 贡献指南 (中文)
-├── CONTRIBUTING_RU.md   # 贡献指南 (俄文)
-├── FUNDING.yml         # 赞助配置
-├── LICENSE             # 许可证
-├── README.md           # 主说明文件
-└── SUPPORT.md          # 支持指南
+| 路径 | 用途 | GitHub 如何使用 |
+| --- | --- | --- |
+| [`profile/README.md`](profile/README.md) | 组织主页与公开项目索引 | 自动展示在组织主页 |
+| [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE) | Issue 表单与联系入口 | 作为未自定义模板仓库的默认值 |
+| [`.github/pull_request_template.md`](.github/pull_request_template.md) | PR 模板 | 作为未自定义模板仓库的默认值 |
+| [`.github/FUNDING.yml`](.github/FUNDING.yml) | 赞助配置 | 作为默认赞助按钮配置 |
+| [`SECURITY.md`](SECURITY.md) | 漏洞报告流程 | 作为默认安全策略；私密报告需在目标仓库启用 |
+| [`SUPPORT.md`](SUPPORT.md) | 求助渠道 | 作为默认支持说明 |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | 贡献流程与文档规范 | 作为默认贡献指南 |
+| [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | 社区行为准则 | 作为默认行为准则 |
+| [`CODEOWNERS`](CODEOWNERS) | 本仓库的审核归属 | 仅作用于本仓库 |
+| [`workflow-templates/`](workflow-templates) | Rust CI starter workflow | 在组织仓库的 Actions 页面手动选用 |
+| [`actions/`](actions) | 可复用的 Rust composite Actions | 由其他仓库通过 `uses` 显式调用 |
+| [`.github/workflows/validate.yml`](.github/workflows/validate.yml) | 本仓库的校验流水线 | 仅在本仓库运行 |
+| [`docs/maintenance-plan.md`](docs/maintenance-plan.md) | 重启方案、审计基线与维护节奏 | 仅供维护者查阅 |
+| [`scripts/validate.py`](scripts/validate.py) | 路径、YAML、JSON、本地链接与文本约定校验 | 本地和本仓库 CI 调用 |
+
+GitHub 不会把 `.github` 仓库里的 CI 自动复制到其他仓库。starter workflow 需要项目维护者手动添加；可复用 Actions 需要项目显式引用；`workflow-templates/` 中的模板也不会自动运行。
+
+## 可复用 Actions
+
+| Action | 行为 |
+| --- | --- |
+| [`rust-setup`](actions/rust-setup/action.yml) | 安装指定 Rust 工具链、fmt 与 Clippy 组件，并启用 Cargo 缓存 |
+| [`rust-lint`](actions/rust-lint/action.yml) | 运行 `cargo fmt --all -- --check` 与带 `-D warnings` 的 Clippy |
+| [`rust-test`](actions/rust-test/action.yml) | 运行 `cargo test --all-targets --all-features` |
+| [`rust-doc`](actions/rust-doc/action.yml) | 以 `RUSTDOCFLAGS=-D warnings` 构建文档 |
+| [`rust-bench`](actions/rust-bench/action.yml) | 运行 `cargo bench --all-features`，不上传结果或改写仓库 |
+
+在项目仓库中这样调用：
+
+```yaml
+- uses: actions/checkout@v7
+- uses: Osynicite/.github/actions/rust-setup@main
+- uses: Osynicite/.github/actions/rust-lint@main
+- uses: Osynicite/.github/actions/rust-test@main
+- uses: Osynicite/.github/actions/rust-doc@main
 ```
 
-## 🔍 包含内容
-### 社区健康文件
-在组织的所有仓库中使用的默认文件：
-- 多语言贡献指南（英文、中文、俄文）
-- 多语言行为准则
-- 工作流配置
-- 赞助配置
-- 代码所有者
+项目有自定义 MSRV 时，给 `rust-setup` 传入对应的 `toolchain`。基准测试若依赖 nightly 特性，也应将 `toolchain` 设为 `nightly`。覆盖率、发布和基准结果存储不属于通用 Action 的职责，应由项目按自身需要配置。
 
-### 工作流模板
-针对 Rust 项目的现成 GitHub Actions 工作流：
-- 持续集成
-- 基准测试
-- 发布流程
+## 修改与验证
 
-### 自定义 Actions
-常见任务的可重用 actions：
-- Rust 环境设置
-- 代码检查
-- 测试运行
-- 文档生成
-- 基准测试
+提交前在仓库根目录运行：
 
-## 🛠️ 使用方法
-### 仓库维护者
-1. 创建新工作流时，请查看 Actions 标签中的工作流模板
-2. 在工作流中引用自定义 actions：
-   ```yaml
-   - uses: ./.github/actions/rust-setup
-   ```
-3. 遵循贡献指南以保持一致性
-4. 通过提出 issue 或 PR 帮助我们改进这些配置
+```sh
+python -m pip install pyyaml
+python scripts/validate.py
+```
 
-### 贡献者
-1. 在做出贡献之前阅读 CONTRIBUTING.md
-2. 使用提供的 issue 和 PR 模板
-3. 设置新项目时查看工作流模板
+修改工作流或 Action 后，再运行 [actionlint](https://github.com/rhysd/actionlint)。校验脚本会检查 GitHub 实际读取的路径、YAML/JSON 语法、Markdown 本地链接、Issue 表单结构、starter workflow 元数据，以及是否重新出现占位符、失效路径或装饰性 emoji。
 
-## 📝 注意事项
-- 这些配置作为默认值，可以被单个仓库覆盖
-- 创建新工作流时，工作流模板在 "Actions" 标签中可用
-- 自定义 actions 可以从组织中的任何仓库引用
+新增或调整项目时，请同时更新组织主页中的项目索引，并按 [`docs/maintenance-plan.md`](docs/maintenance-plan.md) 核对项目状态。翻译、性能数字和兼容性声明只有在有人持续维护且有可复现证据时才添加。
 
-## 🔄 维护
-此仓库由 Osynicite 团队维护。如果您有改进建议：
-1. 打开 issue 讨论提议的更改
-2. 提交带有更新的 PR
-3. 确保相应更新文档
+## 许可
 
-## 📮 联系方式
-- [团队讨论板](https://github.com/orgs/Osynicite/discussions)
-- Discord: [加入我们的 Discord](https://discord.gg/osynicite)
+本仓库的配置和文档以 [MIT License](LICENSE) 发布。

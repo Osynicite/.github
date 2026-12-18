@@ -1,24 +1,37 @@
-# .github/actions/rust-setup/action.yml
-name: 'Setup Rust Environment'
-description: 'Sets up Rust with caching and common tools'
+name: Setup Rust
+description: Install a Rust toolchain and optionally cache Cargo build artifacts.
+
 inputs:
   toolchain:
-    description: 'Rust toolchain to use (stable, beta, nightly)'
+    description: Rust toolchain passed to rustup, such as stable, beta, nightly, or a version.
     required: false
-    default: 'stable'
+    default: stable
+  components:
+    description: Comma-separated rustup components to install.
+    required: false
+    default: rustfmt, clippy
+  cache:
+    description: Set to true to enable Swatinem/rust-cache.
+    required: false
+    default: "true"
+
 outputs:
   cache-hit:
-    description: 'Whether there was a cache hit'
+    description: Whether the Cargo cache restored an exact match. Empty when cache is disabled.
     value: ${{ steps.rust-cache.outputs.cache-hit }}
+
 runs:
-  using: "composite"
+  using: composite
   steps:
-    - uses: dtolnay/rust-toolchain@master
+    - name: Install Rust toolchain
+      uses: dtolnay/rust-toolchain@master
       with:
         toolchain: ${{ inputs.toolchain }}
-        components: rustfmt, clippy
-    
-    - uses: Swatinem/rust-cache@v2
+        components: ${{ inputs.components }}
+
+    - name: Cache Cargo artifacts
+      if: inputs.cache == 'true'
       id: rust-cache
+      uses: Swatinem/rust-cache@v2
       with:
-        shared-key: "rust-cache"
+        shared-key: rust-cache

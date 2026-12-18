@@ -1,25 +1,16 @@
-# .github/actions/rust-test/action.yml
-name: 'Rust Test'
-description: 'Runs Rust tests with coverage'
+name: Rust Test
+description: Run all Cargo test targets with all features enabled.
+
 inputs:
   working-directory:
-    description: 'Directory to run tests in'
+    description: Directory in which to run Cargo.
     required: false
-    default: '.'
-runs:
-  using: "composite"
-  steps:
-    - name: Install cargo-tarpaulin
-      shell: bash
-      run: cargo install cargo-tarpaulin
+    default: "."
 
-    - name: Run tests with coverage
+runs:
+  using: composite
+  steps:
+    - name: Run tests
       shell: bash
       working-directory: ${{ inputs.working-directory }}
-      run: |
-        cargo tarpaulin --ignore-tests --out Xml
-
-    - name: Upload coverage to Codecov
-      uses: codecov/codecov-action@v3
-      with:
-        fail_ci_if_error: true
+      run: cargo test --all-targets --all-features

@@ -1,5 +1,4 @@
-# Code owners
+# CODEOWNERS applies to this repository only.
+# Project repositories should keep their own ownership rules.
 
-## Osynic - Just the two of us
-
-*       @organization/osynic
+* @HakoChest

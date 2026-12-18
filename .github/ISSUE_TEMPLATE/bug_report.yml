@@ -1,0 +1,58 @@
+name: 缺陷报告
+description: 报告一个可以复现的缺陷
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。提交前请先搜索已有 Issue，并删除日志中的访问令牌、账号、成绩、真实数据库内容和本地路径。
+  - type: textarea
+    id: actual
+    attributes:
+      label: 问题描述
+      description: 实际发生了什么？是否稳定复现？
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+      description: 给出最小步骤、输入或配置。
+      placeholder: |
+        1. 安装或构建的版本：
+        2. 执行的命令或调用的函数：
+        3. 使用的输入：
+        4. 观察到的结果：
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期行为
+      description: 你认为应当发生什么？依据是什么？
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 版本或提交
+      description: 发布版本、crate 版本或 commit SHA。
+      placeholder: 例如 0.1.5 或 a1b2c3d
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 运行环境
+      description: 操作系统与架构、Rust 版本，以及与问题相关的设备或 osu! 版本。
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志或截图
+      description: 可选。请先移除个人信息和凭据。
+    validations:
+      required: false
